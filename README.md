@@ -4,6 +4,8 @@ An automated accessibility scanner for a single web page. It loads the page in h
 
 It can be used from the command line or imported as a library.
 
+Designed and directed by Guéber Dorzilmé, with the code written by Claude (Anthropic) as an AI coding agent. See [How this was built](#how-this-was-built).
+
 > Automated testing catches only part of real-world accessibility problems. Keyboard traps, screen reader gaps and unclear focus order usually need a human to find. Results from this tool are not a certification of conformance.
 
 ## Requirements
@@ -74,6 +76,21 @@ Options: `tags`, `navigationTimeoutMs`, `settleMs`, `exampleCount`, `userAgent`.
 3. `src/summarize.js` turns the raw axe results into severity counts and top examples.
 
 The scanner only reads public pages. It does not collect, store or transmit any personal information.
+
+## How this was built
+
+I built this tool with Claude, Anthropic's AI, working as my coding agent. My background is 15+ years in QA and systems testing rather than software development, so I ran this project the way I would run any delivery: I set the direction and the quality bar, and the agent wrote the code.
+
+What I owned:
+
+- **The idea and the scope.** One page, WCAG 2.0 and 2.1 A and AA, results grouped by severity. Small enough to be reliable, useful enough to stand on its own. It started as the engine behind the free scan for my accessibility work, and I split it out into its own repo with no personal data in it.
+- **The architecture.** Three small modules with one job each (URL handling, scanning, summarizing), usable from the command line or as a library.
+- **The guardrails.** Refusing internal hosts, reading only public pages, and saying plainly what automated testing cannot catch.
+- **Testing and review.** I ran the scans, reviewed the output and logged the gaps I found, including the ones still open in the Roadmap below.
+
+What Claude did: wrote the implementation to those requirements, suggested options when I asked for them, and revised the code when my testing turned up problems.
+
+I'm sharing this openly because I think it's how a lot of good software will get built: someone with real domain knowledge and a clear plan, directing an AI agent and holding its work to a standard.
 
 ## Roadmap
 
